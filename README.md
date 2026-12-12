@@ -1,108 +1,44 @@
-# 🎲 Minerva
+# Minerva
 
-A Python script that generates random names by fetching and processing data from multiple sources. The names are extracted from:
+A small Python command-line name generator using gemstone names, Greek gods, and Roman deities from [Darius Kazemi's Corpora collection](https://github.com/dariusk/corpora).
 
-- 💎 **Gemstones**
-- ⚡️ **Greek Gods**
-- 🏛️ **Roman Deities**
+Each run chooses one source, downloads its JSON dataset, takes the last word of each string entry, converts it to title case, and prints one random result.
 
----
+## Run locally
 
-## 📚 Overview
+Requires Python 3, `pip`, `venv`, and internet access to GitHub's raw content host.
 
-This script uses publicly available JSON datasets from [Darius Kazemi's Corpora Project](https://github.com/dariusk/corpora) to provide a random name based on different themes. It extracts and formats the names before displaying one at random.
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com/obsivium/minerva.git
-cd minerva
-```
-
-### 2. Install Required Dependencies
-The only dependency is `requests`. You can install it with:
-```bash
-pip install requests
-```
-
-### 3. Run the Script
-```bash
+```sh
+git clone https://github.com/Obsivium/Minerva.git
+cd Minerva
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install requests
 python minerva.py
 ```
 
----
+On Windows, activate the environment with `.venv\Scripts\activate` instead.
 
-## ⚡️ How It Works
+Example output (results vary):
 
-1. **Fetch Data:** The script sends HTTP requests to the specified URLs and retrieves JSON data.
-2. **Process Data:** It extracts relevant elements from the JSON files and processes the names.
-3. **Random Selection:** A random name is picked from the processed list and displayed.
-
----
-
-## 🛠️ Customization
-
-### Add New Sources
-To add more sources or modify existing ones, update the `name_data` list in `minerva.py`:
-
-```python
-name_data = [
-    {
-        "link": "https://example.com/your-json-file.json",
-        "element": "your_element",
-        "extract_func": lambda x: x.split(" ")[-1]
-    }
-]
-```
-
-### Modify Name Extraction Logic
-You can adjust the `extract_func` to apply different processing rules. For example:
-- To take the **first word**:
-```python
-"extract_func": lambda x: x.split(" ")[0]
-```
-- To use the full name:
-```python
-"extract_func": lambda x: x.title()
-```
-
----
-
-## 🎁 Example Output
-```
+```text
 Minerva
 ```
 
----
+## Customize the sources
 
-## 🔥 Error Handling
-If an error occurs while fetching or processing the data, the script will display an error message and return a fallback value:
-```
-Error fetching or parsing data: <error_message>
-```
+Edit `name_data` in [minerva.py](minerva.py). Each entry defines:
 
----
+- `link` — the JSON dataset URL.
+- `element` — the key containing the list of names.
+- `extract_func` — a function that transforms each string before title casing.
 
-## 📝 Credits
+For example, use `lambda x: x` to retain a complete name instead of its last word.
 
-This project uses data from [Darius Kazemi's Corpora Project](https://github.com/dariusk/corpora), which provides a variety of structured data in JSON format.
+## Failure behavior
 
----
+On a request or parsing error, the script prints an error message and returns an empty list for that source. If no usable names remain, it prints `No valid name found`; it does not retry another source. Data is fetched on every run and is not cached.
 
-## 📜 License
+## Credits and license
 
-This project is licensed under the **GNU GENERAL PUBLIC LICENSE V3.0**.
-
-
-## ✉️ Support
-For issues or contributions, open a GitHub issue!
-
-**Author:** [Obsivium](https://github.com/Obsivium)
-
-
-
----
-Note : The name (**Minerva**) was generated using this program 🚀
+Datasets come from the Corpora collection; consult its repository for dataset terms. This script is licensed under [GNU GPL v3](LICENSE).
